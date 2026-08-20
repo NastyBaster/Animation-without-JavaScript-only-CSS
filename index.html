@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Інтерактивна колекція CSS-анімацій без жодного рядка JavaScript"
+    />
+    <title>CSS Motion Lab — анімації без JavaScript</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Checkbox зберігає стан паузи. Це CSS-аналог простого перемикача без JS. -->
+    <input class="motion-toggle" type="checkbox" id="motion-toggle" />
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="CSS Motion Lab — на початок">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>CSS Motion <b>Lab</b></span>
+        </a>
+        <nav class="nav" aria-label="Головна навігація">
+          <a href="#loaders">Лоадери</a>
+          <a href="#effects">Ефекти</a>
+          <a href="#interactions">Інтерактив</a>
+        </nav>
+        <label class="pause-button" for="motion-toggle">
+          <span class="pause-icon" aria-hidden="true"></span>
+          <span class="pause-copy"><span class="pause-text">Пауза</span><span class="play-text">Запустити</span></span>
+        </label>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="eyebrow"><span></span> Тільки HTML + CSS</div>
+          <h1 id="hero-title">Рух, що не потребує <em>JavaScript</em></h1>
+          <p>
+            Колекція готових мікроанімацій, станів завантаження та інтерактивних
+            ефектів. Наведи курсор, перемикай елементи й зазирни у коментарі коду.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#gallery">Дивитися приклади <span>↓</span></a>
+            <a class="text-link" href="#how-to">Як це працює <span>↗</span></a>
+          </div>
+          <div class="hero-code" aria-hidden="true">
+            <span class="code-dot dot-pink"></span><span class="code-dot dot-yellow"></span><span class="code-dot dot-green"></span>
+            <code><b>@keyframes</b> imagine {<br />&nbsp;&nbsp;from { <i>transform</i>: scale(.8); }<br />&nbsp;&nbsp;to { <i>transform</i>: scale(1); }<br />}</code>
+            <div class="floating-shape shape-one"></div>
+            <div class="floating-shape shape-two"></div>
+          </div>
+        </section>
+
+        <section class="stats" aria-label="Переваги колекції">
+          <div><strong>12</strong><span>анімацій</span></div>
+          <div><strong>0 <small>KB</small></strong><span>JavaScript</span></div>
+          <div><strong>∞</strong><span>ідей для розвитку</span></div>
+        </section>
+
+        <section class="showcase" id="gallery" aria-labelledby="gallery-title">
+          <div class="section-heading">
+            <div><span class="section-number">01</span><p class="kicker">Жива колекція</p></div>
+            <h2 id="gallery-title">Базові анімації</h2>
+            <p>Найчастіші патерни, які можна одразу перенести у власний інтерфейс.</p>
+          </div>
+
+          <div class="card-grid" id="loaders">
+            <article class="demo-card card-violet">
+              <div class="demo-stage"><div class="spinner" aria-label="Завантаження"></div></div>
+              <div class="card-copy"><span>01</span><div><h3>Кільцевий лоадер</h3><p>Обертання рамки через transform: rotate()</p></div></div>
+            </article>
+
+            <article class="demo-card card-cyan">
+              <div class="demo-stage"><div class="dots" aria-label="Завантаження"><i></i><i></i><i></i></div></div>
+              <div class="card-copy"><span>02</span><div><h3>Стрибаючі крапки</h3><p>Одна анімація та різний animation-delay</p></div></div>
+            </article>
+
+            <article class="demo-card card-coral">
+              <div class="demo-stage"><div class="pulse"><span></span></div></div>
+              <div class="card-copy"><span>03</span><div><h3>Пульс сповіщення</h3><p>Масштаб і прозорість псевдоелемента</p></div></div>
+            </article>
+
+            <article class="demo-card card-lime">
+              <div class="demo-stage"><div class="equalizer" aria-label="Відтворюється"><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="card-copy"><span>04</span><div><h3>Еквалайзер</h3><p>Незалежні затримки створюють органічний ритм</p></div></div>
+            </article>
+
+            <article class="demo-card wide card-dark" id="effects">
+              <div class="demo-stage gradient-stage">
+                <div class="gradient-orb orb-a"></div><div class="gradient-orb orb-b"></div>
+                <strong>fluid<br /><em>gradient</em></strong>
+              </div>
+              <div class="card-copy"><span>05</span><div><h3>Живий градієнт</h3><p>background-position + розмиті декоративні шари</p></div></div>
+            </article>
+
+            <article class="demo-card card-yellow">
+              <div class="demo-stage"><div class="morph"></div></div>
+              <div class="card-copy"><span>06</span><div><h3>Морфінг форми</h3><p>Плавна зміна border-radius</p></div></div>
+            </article>
+
+            <article class="demo-card card-blue">
+              <div class="demo-stage"><div class="orbit"><span class="planet"></span><i></i><i></i><i></i></div></div>
+              <div class="card-copy"><span>07</span><div><h3>Орбіта</h3><p>Обертання контейнера навколо центра</p></div></div>
+            </article>
+
+            <article class="demo-card card-paper">
+              <div class="demo-stage"><p class="typing">Hello, CSS!</p></div>
+              <div class="card-copy"><span>08</span><div><h3>Друкарська машинка</h3><p>steps() робить рух курсора дискретним</p></div></div>
+            </article>
+
+            <article class="demo-card card-pink">
+              <div class="demo-stage"><div class="pendulum"><span></span></div></div>
+              <div class="card-copy"><span>09</span><div><h3>Маятник</h3><p>Правильно заданий transform-origin</p></div></div>
+            </article>
+
+            <article class="demo-card card-mint">
+              <div class="demo-stage"><div class="skeleton"><i></i><i></i><i></i></div></div>
+              <div class="card-copy"><span>10</span><div><h3>Skeleton shimmer</h3><p>Сяйво рухається поверх макета контенту</p></div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="interaction-section" id="interactions" aria-labelledby="interaction-title">
+          <div class="section-heading light">
+            <div><span class="section-number">02</span><p class="kicker">Спробуй сам</p></div>
+            <h2 id="interaction-title">Інтерактив без скриптів</h2>
+            <p>Стани :hover, :focus-visible та :checked уже вміють дуже багато.</p>
+          </div>
+          <div class="interaction-grid">
+            <article class="interaction-card magnetic">
+              <span>Наведи курсор</span>
+              <button type="button">Hover me <b>→</b></button>
+              <p>Кнопка піднімається, тінь зміщується, а стрілка рухається вперед.</p>
+            </article>
+            <article class="interaction-card">
+              <span>Натисни перемикач</span>
+              <input class="switch-input" type="checkbox" id="demo-switch" />
+              <label class="switch" for="demo-switch"><i></i><b class="off">OFF</b><b class="on">ON</b></label>
+              <p>Прихований checkbox зберігає стан, а сусідній label його відображає.</p>
+            </article>
+            <article class="interaction-card flip-demo">
+              <span>Наведи на картку</span>
+              <div class="flip-card" tabindex="0"><div><b>CSS</b><small>front</small></div><div><b>♥</b><small>back</small></div></div>
+              <p>Переворот у 3D за допомогою perspective та preserve-3d.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="how-to" id="how-to" aria-labelledby="how-title">
+          <div><p class="kicker">Шпаргалка</p><h2 id="how-title">Як розширювати колекцію</h2></div>
+          <ol>
+            <li><span>01</span><div><h3>Створи ключові кадри</h3><code>@keyframes назва { ... }</code></div></li>
+            <li><span>02</span><div><h3>Під’єднай анімацію</h3><code>animation: назва 1s ease infinite;</code></div></li>
+            <li><span>03</span><div><h3>Додай доступність</h3><code>@media (prefers-reduced-motion)</code></div></li>
+          </ol>
+        </section>
+      </main>
+
+      <footer><a class="brand" href="#top">CSS Motion <b>Lab</b></a><p>Зроблено з любов’ю до CSS · без JavaScript</p><a href="#top">Нагору ↑</a></footer>
+    </div>
+  </body>
+</html>
